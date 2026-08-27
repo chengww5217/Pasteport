@@ -13,7 +13,7 @@
 //
 //   src/extension.ts       -> dist/build/extension.js -> dist/package/extension.js
 //   assets/icon.svg        -> dist/build/icon.png     -> dist/package/icon.png
-//   README.md              -> dist/package/README.md          (icon block stripped)
+//   README.md              -> dist/package/README.md          (strip block removed)
 //   l10n/nls/package.nls*  -> dist/package/package.nls*.json
 //   l10n/bundle.l10n*      -> dist/package/l10n/
 //   resources/, LICENSE, CHANGELOG.md -> dist/package/ verbatim
@@ -153,21 +153,21 @@ function stagedManifest() {
 }
 
 /**
- * README.md without the icon block.
+ * README.md without the icon and badge block.
  *
- * vsce refuses an SVG anywhere in a README, and the Marketplace renders the icon in the
- * page header anyway, so the image is shown on GitHub and left out of the package. The
- * line ending is optional so a CRLF checkout still matches, whatever a contributor's
- * core.autocrlf says.
+ * vsce refuses an SVG anywhere in a README, and the Marketplace renders the icon and
+ * its own version badges in the page header anyway, so the block is shown on GitHub and
+ * left out of the package. The line ending is optional so a CRLF checkout still matches,
+ * whatever a contributor's core.autocrlf says.
  */
 function packagedReadme() {
-  const iconBlock = /^<!-- icon:begin[\s\S]*?<!-- icon:end -->\r?\n\r?\n/m;
+  const stripBlock = /^<!-- strip:begin[\s\S]*?<!-- strip:end -->\r?\n\r?\n/m;
   const readme = readFileSync(resolve(root, 'README.md'), 'utf8');
 
-  if (!iconBlock.test(readme)) {
-    throw new Error('README.md has no <!-- icon:begin --> … <!-- icon:end --> block to strip');
+  if (!stripBlock.test(readme)) {
+    throw new Error('README.md has no <!-- strip:begin --> … <!-- strip:end --> block to strip');
   }
-  return readme.replace(iconBlock, '');
+  return readme.replace(stripBlock, '');
 }
 
 /** Copies matching .json files, parsing each so a malformed one fails the build. */

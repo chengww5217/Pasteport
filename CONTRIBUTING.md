@@ -75,7 +75,7 @@ manifest strings resolved, install the packaged vsix.
 - **`dist/build/icon.png`** — 256×256, because the Marketplace and the Extensions view accept raster
   icons only. `assets/icon.svg` is the source of truth and the only icon file in the repository;
   edit the SVG, the PNG is disposable.
-- **`dist/package/README.md`** — a copy of `README.md` with the `<!-- icon:begin -->` block removed.
+- **`dist/package/README.md`** — a copy of `README.md` with the `<!-- strip:begin -->` block removed.
   vsce refuses an SVG anywhere in a README, and the Marketplace renders the icon in the page header
   anyway, so the image is shown on GitHub and left out of the package.
 - **`dist/package/package.nls*.json`** — copies of `l10n/nls/*`, which is where they are maintained.
